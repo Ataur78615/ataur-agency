@@ -4,16 +4,14 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Contact from "@/components/Contact";
-import { 
-  ArrowRight, 
-  MapPin, 
-  TrendingUp, 
-  Cpu, 
-  Zap, 
-  CheckCircle, 
-  Globe, 
-  Sparkles, 
-  ShieldCheck 
+import {
+  ArrowRight,
+  MapPin,
+  TrendingUp,
+  Cpu,
+  CheckCircle,
+  Globe,
+  ShieldCheck,
 } from "lucide-react";
 
 // Static data mapping for supported cities
@@ -30,48 +28,48 @@ const cityDataMap: Record<string, {
     state: "Bihar",
     intro: "Empowering businesses in Kankarbagh, Boring Road, Bailey Road, and across Patna to dominate local search results and scale operations with modern tech.",
     challenges: "Patna's local market is digitizing rapidly. Traditional marketing is no longer sufficient to stand out. Businesses in Bihar require high-performance web systems and localized SEO strategies to capture ready-to-buy local customers before competitors do.",
-    stats: "320% Average Increase in Local Leads",
-    localKeywords: ["digital marketing agency patna", "digital marketing company in patna", "website agency near me"]
+    stats: "SEO, Google Maps & Web Systems",
+    localKeywords: ["digital marketing agency patna", "web development patna", "local seo bihar"]
   },
   ranchi: {
     name: "Ranchi",
     state: "Jharkhand",
-    intro: "Fueling Jharkhand's industrial, retail, and real estate growth with enterprise-grade web development and high-ROI digital marketing.",
-    challenges: "Ranchi's diverse economy demands customized growth frameworks. From retail storefronts to large industrial B2B players, ranking organically on Google Maps and search results requires robust technical SEO combined with conversion-focused web architecture.",
-    stats: "4.8x Higher ROI on Ad Campaigns",
-    localKeywords: ["ranchi digital marketing agency", "digital marketing agency in india", "website agency near me"]
+    intro: "Fueling Jharkhand's industrial, retail, and real estate growth with Next.js web development and performance marketing.",
+    challenges: "Ranchi's diverse economy demands customized growth frameworks. From retail storefronts to B2B companies, appearing on Google Maps and search results requires clean technical SEO combined with conversion-focused web architecture.",
+    stats: "Next.js Websites & AI Automation",
+    localKeywords: ["website development company ranchi", "digital marketing agency jharkhand", "seo services ranchi"]
   },
   siwan: {
     name: "Siwan",
     state: "Bihar",
-    intro: "Helping local clinics, retail, schools, and emerging brands in Siwan leverage world-class digital strategies for massive local growth.",
-    challenges: "With increasing mobile penetration, local search is the primary way consumers in Siwan find services. We bridge the technology gap by bringing premium custom web development and localized SEO models directly to your brand.",
-    stats: "150% Growth in Direct Google Maps Calls",
-    localKeywords: ["digital marketing agency in siwan", "digital marketing company in patna", "website agency near me"]
+    intro: "Helping local clinics, retail, schools, and emerging brands in Siwan leverage modern digital strategies and websites.",
+    challenges: "With increasing mobile penetration, local search is the primary way consumers in Siwan find services. We bring custom web development and localized SEO directly to your business.",
+    stats: "Local SEO & WhatsApp Lead Flows",
+    localKeywords: ["digital marketing agency siwan", "website development bihar", "local seo services"]
   },
   delhi: {
     name: "Delhi",
     state: "NCR",
-    intro: "Helping Delhi-NCR startups and corporations scale through elite performance marketing and premium full-stack web platforms.",
-    challenges: "In India's capital region, digital competition is fierce. To capture real traffic and convert prospects, brands need more than standard SEO — they need lightning-fast Next.js apps, customized enterprise systems, and hyper-targeted advertising.",
-    stats: "10M+ Organic Search Impressions Generated",
-    localKeywords: ["digital marketing agency delhi", "digital marketing agency near me", "website agency in usa"]
+    intro: "Helping Delhi-NCR startups and corporations scale through performance marketing and full-stack web platforms.",
+    challenges: "In India's capital region, digital competition is intense. Brands need fast Next.js applications, customized business systems, and targeted advertising with proper conversion tracking.",
+    stats: "Performance Marketing & Custom Web Apps",
+    localKeywords: ["web development agency delhi ncr", "nextjs development agency", "ai automation agency"]
   },
   mumbai: {
     name: "Mumbai",
     state: "Maharashtra",
-    intro: "Delivering high-end brand positioning and next-generation tech architectures for Mumbai's fast-paced corporate market.",
-    challenges: "Mumbai's audiences demand premium brand experiences and flawless execution. Our customized website design and performance advertising strategies ensure your business ranks #1 and converts visitors on contact.",
-    stats: "100/100 Perfect Page Speed Score",
-    localKeywords: ["digital marketing agency in mumbai", "digital marketing agency in india", "website agency near me"]
+    intro: "Delivering modern brand positioning and scalable Next.js tech architectures for Mumbai businesses.",
+    challenges: "Mumbai's audiences expect fast mobile experiences and trustworthy design. Our custom website design and performance advertising strategies focus on qualified enquiries.",
+    stats: "Mobile-First Web & Paid Acquisition",
+    localKeywords: ["web development company india", "nextjs agency mumbai", "performance marketing"]
   },
   bangalore: {
     name: "Bangalore",
     state: "Karnataka",
-    intro: "Building high-performance Next.js applications and custom AI automation models for Bangalore's top tech startups and brands.",
-    challenges: "In India's Silicon Valley, technological superiority is mandatory. We build scalable SaaS platforms, deploy custom n8n lead-nurturing workflows, and manage high-ROI performance advertising campaigns tailored to tech-centric markets.",
-    stats: "70% Reduction in Operations Cost via AI",
-    localKeywords: ["digital marketing agency in bangalore", "digital marketing agency near me", "website agency near me"]
+    intro: "Building Next.js web applications and custom n8n AI automation workflows for Bangalore startups and teams.",
+    challenges: "In India's tech hub, maintainable architecture matters. We build scalable SaaS platforms, deploy custom n8n lead-nurturing workflows, and manage performance campaigns.",
+    stats: "SaaS MVPs & n8n AI Workflows",
+    localKeywords: ["saas development india", "n8n workflow automation", "nextjs development agency"]
   }
 };
 
@@ -98,14 +96,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `Best Digital Marketing Company in ${data.name} | Top Website Agency`,
-    description: `Ataur Agency is the top digital marketing agency in ${data.name}. We offer expert local SEO, PPC ads, and custom website design in ${data.name}, ${data.state} to help your business rank #1.`,
+    title: `Web Development & Digital Marketing in ${data.name} | Ataur Agency`,
+    description: `Ataur Agency serves businesses in ${data.name}, ${data.state} with custom Next.js website development, local SEO, performance ads, and AI automation.`,
     alternates: {
       canonical: `/location/${city.toLowerCase()}`,
     },
     openGraph: {
-      title: `Best Digital Marketing Company in ${data.name} | Top Website Agency`,
-      description: `Ataur Agency is the top digital marketing agency in ${data.name}. We offer expert local SEO, PPC ads, and custom website design in ${data.name}, ${data.state} to help your business rank #1.`,
+      title: `Web Development & Digital Marketing in ${data.name} | Ataur Agency`,
+      description: `Ataur Agency serves businesses in ${data.name}, ${data.state} with custom Next.js website development, local SEO, performance ads, and AI automation.`,
       url: `/location/${city.toLowerCase()}`,
     }
   };
@@ -152,7 +150,7 @@ export default async function LocationPage({ params }: PageProps) {
               </h2>
               
               <p className="text-base text-gray-650 dark:text-gray-400 font-medium leading-relaxed max-w-3xl mb-8">
-                {data.intro} {data.challenges} We customize our tech stack and marketing structures to ensure your brand dominates searches and attracts customers locally and globally.
+                {data.intro} {data.challenges} We customize our technical architecture and search structure to help your brand reach qualified customers locally and globally.
               </p>
 
               <div className="flex flex-wrap gap-4">
@@ -170,24 +168,24 @@ export default async function LocationPage({ params }: PageProps) {
               <div className="glass-card p-8 border border-black/10 dark:border-white/10 rounded-3xl relative overflow-hidden shadow-2xl">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-xl pointer-events-none" />
                 
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6 uppercase tracking-wider text-blue-500">Local Authority Metrics</h3>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6 uppercase tracking-wider text-blue-500">Local Delivery Focus</h3>
                 
                 <div className="space-y-6">
                   <div>
-                    <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono uppercase">Verified Local Impact</span>
+                    <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono uppercase">Core Focus</span>
                     <h4 className="text-2xl font-black text-gray-900 dark:text-white mt-1">{data.stats}</h4>
                   </div>
 
                   <div className="border-t border-black/5 dark:border-white/5 pt-4">
-                    <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono uppercase">Core Optimization Speed</span>
-                    <h4 className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">100/100 Mobile Vitals</h4>
+                    <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono uppercase">Performance Architecture</span>
+                    <h4 className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">Core Web Vitals Ready</h4>
                   </div>
 
                   <div className="border-t border-black/5 dark:border-white/5 pt-4">
-                    <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono uppercase">Local Compliance</span>
+                    <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono uppercase">Local Visibility</span>
                     <div className="flex items-center gap-2 mt-2 text-sm text-gray-700 dark:text-gray-300 font-bold">
                       <ShieldCheck className="text-emerald-500" size={16} />
-                      Google Business Profile Optimized
+                      Google Business Profile Setup
                     </div>
                   </div>
                 </div>
@@ -216,9 +214,9 @@ export default async function LocationPage({ params }: PageProps) {
                 <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 text-blue-500">
                   <TrendingUp size={24} />
                 </div>
-                <h3 className="text-xl font-bold mb-4">Local SEO & Map Pack Ranking</h3>
+                <h3 className="text-xl font-bold mb-4">Local SEO & Map Pack Optimization</h3>
                 <p className="text-sm text-gray-650 dark:text-gray-400 leading-relaxed font-medium">
-                  Dominate searches for <span className="italic">"digital marketing agency near me"</span> or <span className="italic">"website agency near me"</span> in {data.name}. We optimize your Google Maps presence to ensure local customers see your business first.
+                  Improve visibility for searches like <span className="italic">&quot;digital marketing agency near me&quot;</span> or <span className="italic">&quot;website agency near me&quot;</span> in {data.name} through structured Google Business Profile and technical SEO setup.
                 </p>
               </div>
 
@@ -255,26 +253,26 @@ export default async function LocationPage({ params }: PageProps) {
               
               <div>
                 <span className="text-blue-500 text-xs font-black uppercase tracking-widest mb-2 block">Our Search Methodology</span>
-                <h2 className="text-3xl sm:text-4xl font-black mb-6 tracking-tight">Built on Google's Quality Guidelines (E-E-A-T)</h2>
+                <h2 className="text-3xl sm:text-4xl font-black mb-6 tracking-tight">Built on Google&apos;s Quality Guidelines (E-E-A-T)</h2>
                 <p className="text-sm text-gray-650 dark:text-gray-400 leading-relaxed font-medium mb-6">
                   We strictly follow modern Google search standards to deliver rankings that last. Unlike agencies that use spam tactics, our copywriters and developers focus on user-intent, secure coding, and genuine value creation.
                 </p>
                 <div className="space-y-4 font-bold text-sm text-gray-800 dark:text-gray-300">
                   <div className="flex items-center gap-3">
                     <CheckCircle className="text-emerald-500 shrink-0" size={18} />
-                    <span><b>Experience:</b> Proven campaigns targeting local markets in {data.name}.</span>
+                    <span><b>Experience:</b> Structured local search campaigns tailored for {data.name}.</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle className="text-emerald-500 shrink-0" size={18} />
-                    <span><b>Expertise:</b> Certified full-stack engineers and SEO copywriting veterans.</span>
+                    <span><b>Expertise:</b> Full-stack web engineering paired with technical SEO copywriting.</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle className="text-emerald-500 shrink-0" size={18} />
-                    <span><b>Authoritativeness:</b> Recognized search presence across India.</span>
+                    <span><b>Authoritativeness:</b> Clean entity schema, citations, and topical clarity.</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle className="text-emerald-500 shrink-0" size={18} />
-                    <span><b>Trustworthiness:</b> Fully transparent workflows and secure cloud configurations.</span>
+                    <span><b>Trustworthiness:</b> Transparent reporting and secure HTTPS configurations.</span>
                   </div>
                 </div>
               </div>
@@ -297,16 +295,16 @@ export default async function LocationPage({ params }: PageProps) {
                     How does local SEO help my {data.name}-based brand?
                   </h4>
                   <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                    It targets search queries like "digital marketing company in {data.name}" and positions your business at the top of Google Search and Google Maps, capturing leads when they are actively looking to purchase.
+                    It targets search queries like &quot;digital marketing company in {data.name}&quot; and positions your business in Google Search and Google Maps, capturing leads when they are actively looking to purchase.
                   </p>
                 </div>
 
                 <div>
                   <h4 className="font-black text-sm text-gray-800 dark:text-gray-250 mb-1">
-                    What is the average timeline for ranking on page #1?
+                    How long does local SEO typically take to show traction?
                   </h4>
                   <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                    For highly targeted local search terms, our optimized architecture allows businesses to see positive movement and map visibility within 30 to 90 days.
+                    Search engines evaluate competition, domain authority, and content relevance independently—so rankings cannot be guaranteed. Most businesses begin seeing technical indexing and early impression improvements over 1 to 3 months.
                   </p>
                 </div>
 

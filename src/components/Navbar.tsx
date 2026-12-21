@@ -1,211 +1,215 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import { Moon, Sun, Monitor, Menu, X, Youtube, Facebook, Instagram, Github, Linkedin, Lock, Globe, ChevronDown, SearchCheck } from "lucide-react";
 import Image from "next/image";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { Moon, Sun, Menu, X, Globe, ChevronDown, ArrowRight } from "lucide-react";
+
+function applyGoogleTranslateLanguage(langCode: string) {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const domain = window.location.hostname;
+  document.cookie = `googtrans=/en/${langCode}; path=/;`;
+  if (domain !== "localhost") {
+    document.cookie = `googtrans=/en/${langCode}; path=/; domain=${domain};`;
+  }
+  window.location.reload();
+}
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function getLangSnapshot() {
+  if (typeof document === "undefined") return "en";
+  const match = document.cookie.match(/googtrans=\/[a-zA-Z-]+\/([a-zA-Z-]+)/);
+  return match?.[1] || "en";
+}
+
+function subscribeTheme(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  window.addEventListener("ataur-theme-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("ataur-theme-change", callback);
+  };
+}
+
+function getThemeSnapshot(): "light" | "dark" {
+  if (typeof window === "undefined") return "dark";
+  return localStorage.getItem("theme") === "light" ? "light" : "dark";
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [hidden, setHidden] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState('en');
+  const currentLang = useSyncExternalStore(subscribeNoop, getLangSnapshot, () => "en");
+  const theme = useSyncExternalStore<"light" | "dark">(
+    subscribeTheme,
+    getThemeSnapshot,
+    () => "dark"
+  );
 
   const languages = [
-    { code: 'zh-CN', name: 'Chinese (Mandarin)' },
-    { code: 'en', name: 'English' },
-    { code: 'hi', name: 'Hindi' },
-    { code: 'es', name: 'Spanish' },
-    { code: 'ar', name: 'Arabic' },
-    { code: 'fr', name: 'French' },
-    { code: 'bn', name: 'Bengali' },
-    { code: 'pt', name: 'Portuguese' },
-    { code: 'ru', name: 'Russian' },
-    { code: 'ur', name: 'Urdu' }
+    { code: "en", name: "English" },
+    { code: "hi", name: "Hindi" },
+    { code: "ar", name: "Arabic" },
+    { code: "es", name: "Spanish" },
+    { code: "fr", name: "French" },
   ];
 
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      const match = document.cookie.match(/googtrans=\/[a-zA-Z-]+\/([a-zA-Z-]+)/);
-      if (match) {
-        setCurrentLang(match[1]);
-      }
-    }
-  }, []);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   const changeLanguage = (langCode: string) => {
-    setCurrentLang(langCode);
     setIsLangOpen(false);
     setIsOpen(false);
-    const domain = window.location.hostname;
-    document.cookie = `googtrans=/en/${langCode}; path=/;`;
-    if (domain !== 'localhost') {
-      document.cookie = `googtrans=/en/${langCode}; path=/; domain=${domain};`;
-    }
-    window.location.reload();
+    applyGoogleTranslateLanguage(langCode);
   };
-  const { scrollY } = useScroll();
 
+  const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() || 0;
-    if (latest > previous && latest > 150) {
+    if (latest > previous && latest > 160) {
       setHidden(true);
     } else {
       setHidden(false);
     }
   });
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle("dark", savedTheme === "dark");
-    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      setTheme("dark");
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
-
   const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-    document.documentElement.classList.toggle("dark");
+    const next = theme === "light" ? "dark" : "light";
+    localStorage.setItem("theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    window.dispatchEvent(new Event("ataur-theme-change"));
   };
 
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "/projects", label: "Projects" },
     { href: "/services", label: "Services" },
-    { href: "/#pricing", label: "Pricing" },
+    { href: "/industries", label: "Industries" },
+    { href: "/projects", label: "Portfolio" },
+    { href: "/case-studies", label: "Case Studies" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/apps", label: "Apps" },
     { href: "/contact", label: "Contact" },
   ];
 
   return (
-    <motion.nav
-      variants={{
-        visible: { y: 0 },
-        hidden: { y: "-100%" },
-      }}
+    <motion.header
+      variants={{ visible: { y: 0 }, hidden: { y: "-100%" } }}
       animate={hidden ? "hidden" : "visible"}
-      transition={{ duration: 0.35, ease: "easeInOut" }}
-      className="fixed top-0 w-full z-50 px-4 pt-4"
+      transition={{ duration: 0.28, ease: "easeInOut" }}
+      className="fixed top-0 w-full z-50 px-3 sm:px-5 pt-3"
     >
-      <div className="max-w-7xl mx-auto backdrop-blur-md bg-white/70 dark:bg-black/70 border border-white/20 dark:border-white/10 rounded-2xl shadow-xl transition-colors duration-300">
+      <nav
+        aria-label="Primary Navigation"
+        className="max-w-7xl mx-auto backdrop-blur-xl bg-white/90 dark:bg-[#070b18]/90 border border-slate-200/80 dark:border-white/10 rounded-2xl shadow-lg"
+      >
         <div className="px-4 py-2 flex justify-between items-center h-16">
-          <div className="flex items-center">
-            <Link href="/" className="group flex items-center">
-              <div className="relative h-10 w-10 overflow-hidden rounded-xl border-2 border-blue-500 shadow-md transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
-                <Image
-                  src="/img/brand-logo.jpg"
-                  alt="Ataur Agency Official Logo - Next.js & AI Marketing"
-                  width={40}
-                  height={40}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <span className="ml-3 text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 tracking-tight group-hover:bg-gradient-to-l transition-all duration-500">
-                Ataur-Agency
-              </span>
-            </Link>
-          </div>
+          <Link href="/" className="group flex items-center shrink-0">
+            <div className="relative h-9 w-9 overflow-hidden rounded-xl border border-blue-500/60 shadow-sm">
+              <Image
+                src="/img/brand-logo.jpg"
+                alt="Ataur Agency Official Logo"
+                width={36}
+                height={36}
+                loading="eager"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <span className="ml-2.5 text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white">
+              ATAUR <span className="text-blue-600 dark:text-blue-400">AGENCY</span>
+            </span>
+          </Link>
 
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden xl:flex items-center space-x-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-all"
+                className="px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors whitespace-nowrap"
               >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          <div className="hidden md:flex items-center space-x-4">
-            <Link 
-              href="/Revenue-Leakage-Audit" 
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-black hover:bg-blue-500 hover:text-white transition-all border border-blue-500/20 shadow-lg shadow-blue-500/5 active:scale-95"
-            >
-              <SearchCheck size={16} />
-             Revenue Leakage Audit
-            </Link>
-
+          <div className="hidden xl:flex items-center space-x-2.5 shrink-0">
             <div className="relative">
-               <button
-                 onClick={() => setIsLangOpen(!isLangOpen)}
-                 className="flex items-center gap-1 p-2 rounded-xl bg-black/5 dark:bg-white/5 text-gray-700 dark:text-gray-200 hover:bg-black/10 dark:hover:bg-white/10 transition-all border border-transparent hover:border-black/5 dark:hover:border-white/5"
-                 aria-label="Toggle Language"
-               >
-                 <Globe size={20} />
-                 <ChevronDown size={14} className={`transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
-               </button>
-               
-               <AnimatePresence>
-                 {isLangOpen && (
-                   <motion.div
-                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                     transition={{ duration: 0.2 }}
-                     className="absolute top-[120%] right-0 min-w-[200px] bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-xl overflow-hidden py-2 z-50 flex flex-col"
-                   >
-                     {languages.map((lang) => (
-                       <button
-                         key={lang.code}
-                         onClick={() => changeLanguage(lang.code)}
-                         className={`px-4 py-2.5 text-left text-sm font-medium hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors ${currentLang === lang.code ? 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-300'}`}
-                       >
-                         {lang.name}
-                       </button>
-                     ))}
-                   </motion.div>
-                 )}
-               </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => setIsLangOpen(!isLangOpen)}
+                className="flex items-center gap-1 p-2 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Select Language"
+              >
+                <Globe size={17} />
+                <ChevronDown size={13} className={isLangOpen ? "rotate-180 transition-transform" : "transition-transform"} />
+              </button>
+              <AnimatePresence>
+                {isLangOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    className="absolute top-[120%] right-0 min-w-[160px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl shadow-xl py-1.5 z-50 flex flex-col"
+                  >
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.code}
+                        type="button"
+                        onClick={() => changeLanguage(lang.code)}
+                        className={`px-4 py-2 text-left text-xs font-semibold hover:bg-blue-50 dark:hover:bg-blue-500/10 ${
+                          currentLang === lang.code
+                            ? "text-blue-600 dark:text-blue-400"
+                            : "text-slate-700 dark:text-slate-300"
+                        }`}
+                      >
+                        {lang.name}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <button
+              type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-xl bg-black/5 dark:bg-white/5 text-gray-700 dark:text-gray-200 hover:bg-black/10 dark:hover:bg-white/10 transition-all border border-transparent hover:border-black/5 dark:hover:border-white/5"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Toggle Theme"
             >
-              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+              {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
             </button>
-            
-            <Link href="/admin/login" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-blue-500/20">
-              <Lock size={14} />
-              Admin
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all whitespace-nowrap"
+            >
+              Book a Free Consultation <ArrowRight size={14} />
             </Link>
           </div>
 
-          <div className="md:hidden flex items-center space-x-2">
-            <Link 
-              href="/Revenue-Leakage-Audit" 
-              className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 transition-all active:scale-90"
-              title="Revenue Leakage Audit"
-            >
-              <SearchCheck size={20} />
-            </Link>
+          <div className="xl:hidden flex items-center space-x-2">
             <button
-               onClick={() => setIsLangOpen(!isLangOpen)}
-               className="p-2 rounded-lg bg-black/5 dark:bg-white/5 text-gray-700 dark:text-gray-200 transition-all relative"
-            >
-               <Globe size={20} />
-            </button>
-            <button
+              type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-lg bg-black/5 dark:bg-white/5 text-gray-700 dark:text-gray-200 transition-all"
+              className="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200"
+              aria-label="Toggle Theme"
             >
-              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
             </button>
-            <button 
-              onClick={() => setIsOpen(!isOpen)} 
-              className="p-2 text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-all"
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg"
+              aria-label="Toggle Menu"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
@@ -216,77 +220,41 @@ export default function Navbar() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-t border-white/10 dark:border-white/5"
+              className="xl:hidden border-t border-slate-200 dark:border-white/10 overflow-hidden"
             >
-              <div className="px-4 py-6 space-y-2">
-                
-                {/* Mobile Language Dropdown */}
-                {isLangOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="flex flex-col gap-1 bg-black/5 dark:bg-white/5 rounded-xl p-2 mb-4"
-                  >
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        onClick={() => changeLanguage(lang.code)}
-                        className={`text-left px-4 py-2 font-medium rounded-lg text-sm w-full ${currentLang === lang.code ? 'bg-blue-500/20 text-blue-600 dark:text-blue-400' : 'text-gray-700 dark:text-gray-300'}`}
-                      >
-                        {lang.name}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-
+              <div className="px-4 py-5 space-y-1.5 max-h-[80vh] overflow-y-auto">
                 {navLinks.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-4 px-4 py-3 text-lg font-semibold text-gray-800 dark:text-gray-100 hover:bg-blue-500/10 rounded-xl transition-all"
+                    className="block px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-blue-500/10 rounded-xl"
                   >
                     {item.label}
                   </Link>
                 ))}
-                
-                <div className="pt-4 flex gap-2">
-                  <a href="https://github.com/Ataur78615" className="p-3 bg-black/5 dark:bg-white/5 rounded-xl hover:bg-blue-500/10 transition-all">
-                    <Github size={20} />
-                  </a>
-                  <a href="https://www.linkedin.com/in/md-ataur-ansari-b18790271/" className="p-3 bg-black/5 dark:bg-white/5 rounded-xl hover:bg-blue-500/10 transition-all">
-                    <Linkedin size={20} className="text-blue-600" />
-                  </a>
-                  <a href="https://www.instagram.com/ataurway/" className="p-3 bg-black/5 dark:bg-white/5 rounded-xl hover:bg-blue-500/10 transition-all">
-                    <Instagram size={20} className="text-pink-600" />
-                  </a>
-                </div>
-                <div className="pt-6 space-y-3">
-                  <Link 
-                    href="/Revenue-Leakage-Audit" 
-                    onClick={() => setIsOpen(false)} 
-                    className="flex items-center justify-center gap-3 px-6 py-4 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-2xl font-black text-lg border border-blue-500/20 active:scale-95 transition-all"
+                <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-col gap-2">
+                  <Link
+                    href="/contact"
+                    onClick={() => setIsOpen(false)}
+                    className="w-full py-3 rounded-xl bg-blue-600 text-white text-center text-sm font-bold"
                   >
-                    <SearchCheck size={22} />
-                    Revenue Leakage Audit
+                    Book a Free Consultation
                   </Link>
-
-                  <Link 
-                    href="/admin/login" 
-                    onClick={() => setIsOpen(false)} 
-                    className="flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl font-bold text-lg shadow-lg active:scale-95 transition-all"
-                  >
-                    <Lock size={20} />
-                    Admin Dashboard
-                  </Link>
+                  <div className="flex justify-between items-center pt-1 text-xs text-slate-500">
+                    <Link href="/blog" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
+                      Blog & Insights
+                    </Link>
+                    <Link href="/admin/login" onClick={() => setIsOpen(false)} className="hover:text-blue-500">
+                      Admin Portal
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-    </motion.nav>
+      </nav>
+    </motion.header>
   );
 }
-

@@ -90,7 +90,12 @@ export default function PerformanceMarketingPage() {
 
       <FAQSection faqs={marketingFaqs} title="Performance Marketing FAQs" />
       <Footer />
-      <ServiceSchema serviceType="Performance Marketing & Leads" description="ROI-focused Google Ads and Meta Ads for lead generation and e-commerce." url="https://atauragency.in/services/performance-marketing" />
+      <ServiceSchema
+        serviceType="Performance Marketing & Leads"
+        description="ROI-focused Google Ads and Meta Ads for lead generation and e-commerce."
+        url="https://atauragency.in/services/performance-marketing"
+        faqs={marketingFaqs}
+      />
     </div>
   );
 }

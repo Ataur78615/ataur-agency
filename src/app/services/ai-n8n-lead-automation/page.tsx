@@ -86,7 +86,12 @@ export default function AutomationPage() {
 
       <FAQSection faqs={automationFaqs} title="Automation FAQs" />
       <Footer />
-      <ServiceSchema serviceType="AI & n8n Lead Automation" description="Business workflow automation, WhatsApp bots, and AI integrations." url="https://atauragency.in/services/ai-n8n-lead-automation" />
+      <ServiceSchema
+        serviceType="AI & n8n Lead Automation"
+        description="Business workflow automation, WhatsApp bots, and AI integrations."
+        url="https://atauragency.in/services/ai-n8n-lead-automation"
+        faqs={automationFaqs}
+      />
     </div>
   );
 }

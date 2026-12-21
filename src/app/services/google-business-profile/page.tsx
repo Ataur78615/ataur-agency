@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import ServiceSchema from "@/components/ServiceSchema";
+import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import PaymentForm from "@/components/PaymentForm";
 import PaymentSuccess from "@/components/PaymentSuccess";
@@ -20,6 +21,24 @@ export default function GoogleBusinessProfilePage() {
     price: 6999,
     marketPrice: 14999
   };
+
+  const gbpFaqs = [
+    {
+      question: "What does Google Business Profile (GMB) setup and optimization include?",
+      answer:
+        "Our Google Business Profile service covers compliant verification setup, primary and secondary category mapping, hyper-local keyword descriptions, geo-tagged media optimization, pre-seeded FAQs, and NAP citation consistency.",
+    },
+    {
+      question: "How does GBP optimization help businesses in Ranchi, Bokaro, and local Indian cities?",
+      answer:
+        "An optimized Google Business Profile ranks your business in the Google Maps 3-Pack when nearby customers search for your services, driving direct phone calls, WhatsApp inquiries, and direction clicks.",
+    },
+    {
+      question: "How soon do you begin setup after booking?",
+      answer:
+        "Onboarding and profile audit begin within 24 hours of booking, and full optimization plus review-link setup are typically completed within a few business days.",
+    },
+  ];
 
   const handleOpenForm = () => {
     setIsFormOpen(true);
@@ -301,8 +320,18 @@ export default function GoogleBusinessProfilePage() {
         </section>
 
       </main>
+      <FAQSection
+        faqs={gbpFaqs}
+        title="Google Business Profile FAQs"
+        subtitle="Answers on local Map Pack SEO, geo-tagging, and verification"
+      />
       <Footer />
-    
-            <ServiceSchema serviceType="Google Business Profile Optimization" description="Enhance your local search visibility and attract more customers with our expert Google Business Profile setup and optimization services." url="https://atauragency.in/services/google-business-profile" />
-        </div>);
+
+      <ServiceSchema
+        serviceType="Google Business Profile Optimization"
+        description="Enhance your local search visibility and attract more customers with our expert Google Business Profile setup and optimization services."
+        url="https://atauragency.in/services/google-business-profile"
+        faqs={gbpFaqs}
+      />
+    </div>);
 }

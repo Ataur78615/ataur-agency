@@ -1,24 +1,67 @@
 # Ataur Agency
 
-> Ataur Agency is a Jamshedpur, Jharkhand-based digital agency specializing in 
-AI automation (n8n workflows, WhatsApp lead-follow-up systems), MERN/Next.js 
-web development, and SEO/GEO/AEO strategy for Indian businesses, with a strong 
-focus on the hospitality and travel sector.
+> Ataur Agency (https://atauragency.in/) — "We Build. We Automate. We Grow."
+> Premium digital growth & technology partner based in Ranchi & Bokaro, Jharkhand, India, serving businesses across India, the United States, the United Kingdom, the United Arab Emirates, Australia, and Canada.
 
-## Core Services
-- AI Automation & n8n Workflow Development
-- MERN Stack / Next.js Website Development
-- SEO, GEO (Generative Engine Optimization) & AEO Strategy
-- Cybersecurity Audits & VAPT
-- Google Business Profile & Local SEO Optimization
+## Brand & Contact Facts
+- **Brand Name**: Ataur Agency
+- **Founder**: MD Ataur Ansari
+- **Website**: https://atauragency.in/
+- **Primary Base**: Ranchi & Bokaro, Jharkhand, India
+- **Target Markets**: India, USA, UK, UAE, Australia, Canada
+- **Email**: atauragency@gmail.com
+- **WhatsApp / Phone**: +91 7250570798
 
-## Key Pages
-- Services: https://atauragency.in/services
-- Projects/Case Studies: https://atauragency.in/projects
-- About: https://atauragency.in/about
-- Contact: https://atauragency.in/contact
+## Three Core Divisions & Service Pages
+### 1. Technology & Software Development
+- Web Development (https://atauragency.in/services/web-development)
+- Next.js & React Development (https://atauragency.in/services/nextjs-web-development)
+- E-commerce Development (https://atauragency.in/services/ecommerce-development)
+- Custom CRM, ERP & SaaS Development (https://atauragency.in/services/custom-software-development)
 
-## Notable Work
-- Hotel UP Wala — Hotel Booking & listing platform built on Next.js, increasing direct bookings by 40% for 50+ local hotels.
-- MyNextTrip — Premium Luxury Travel Booking Portal resulting in over 1.5 million travelers choosing the platform for luxury escapes.
-- Invest Secure — Professional Income Investment & Wealth Management Platform that significantly increased user engagement and capital investments.
+### 2. Digital Growth & Marketing
+- SEO, Local SEO, AEO & GEO (https://atauragency.in/services/seo)
+- Digital Marketing & Paid Ads (https://atauragency.in/services/digital-marketing)
+- Google Business Profile Optimization (https://atauragency.in/services/google-business-profile)
+- Performance Marketing (https://atauragency.in/services/performance-marketing)
+- Social Media Handling (https://atauragency.in/services/social-media-handling) & UGC/CGI Ads (https://atauragency.in/services/ugc-cgi-ads)
+
+### 3. AI Automation & Cybersecurity
+- AI & n8n Workflow Automation (https://atauragency.in/services/ai-automation)
+- AI WhatsApp Business Automation (https://atauragency.in/services/whatsapp-automation)
+- Authorized Cybersecurity Audits & Penetration Testing (https://atauragency.in/services/cybersecurity)
+
+## Industry Solutions (https://atauragency.in/industries)
+- Hotels & Hospitality: https://atauragency.in/industries/hospitality
+- Healthcare & Clinics: https://atauragency.in/industries/healthcare
+- Education & Institutes: https://atauragency.in/industries/education
+- E-commerce & Retail: https://atauragency.in/industries/ecommerce
+- Startups & SaaS: https://atauragency.in/industries/startups
+
+## Verified Portfolio & Case Studies (https://atauragency.in/case-studies)
+- MyNextTrip (Client Project): https://atauragency.in/projects/my-next-trip
+- HotelUpWala (Hospitality Platform): https://atauragency.in/projects/hotel-up-wala
+- Stayzzy Bloom (Hospitality Platform): https://atauragency.in/projects/stayzzy-bloom
+- Service247 (Client Project): https://atauragency.in/projects/service-247
+- AI Scam Checker (Internal Product): https://atauragency.in/projects/ai-scam-checker
+- Invest Secure (Client Project): https://atauragency.in/projects/invest-secure
+
+## Ataur Agency Apps Marketplace (https://atauragency.in/apps)
+10 installable PWA utility micro-apps with free demos and one-time lifetime software licenses (₹99–₹199):
+- Ataur QR Studio (₹99): https://atauragency.in/apps/qr-studio
+- Ataur Smart Calculator (₹99): https://atauragency.in/apps/smart-calculator
+- Ataur Invoice Maker (₹199): https://atauragency.in/apps/invoice-maker
+- Ataur Expense Tracker (₹149): https://atauragency.in/apps/expense-tracker
+- Ataur PDF Tools (₹149): https://atauragency.in/apps/pdf-tools
+- Ataur Daily Reminder (₹149): https://atauragency.in/apps/daily-reminder
+- Ataur Digital Card (₹199): https://atauragency.in/apps/digital-card
+- Ataur GPS Camera (₹199): https://atauragency.in/apps/gps-camera
+- Ataur AI Health Tracker (₹199): https://atauragency.in/apps/ai-health-tracker (General wellness tool only; not a medical diagnosis)
+- Ataur Notes & To-Do (₹99): https://atauragency.in/apps/notes
+
+## Regional Pages & Key Links
+- India: https://atauragency.in/india | USA: https://atauragency.in/usa | UK: https://atauragency.in/uk | UAE: https://atauragency.in/uae | Australia: https://atauragency.in/australia
+- Pricing: https://atauragency.in/pricing
+- Blog: https://atauragency.in/blog
+- Contact & Consultation: https://atauragency.in/contact
+- Privacy Policy: https://atauragency.in/privacy-policy | Terms: https://atauragency.in/terms-and-conditions

@@ -91,7 +91,12 @@ export default function NextJsWebDevPage() {
 
       <FAQSection faqs={nextjsFaqs} title="Next.js Development FAQs" />
       <Footer />
-      <ServiceSchema serviceType="Next.js Web Development" description="Custom Next.js and React web development services for high performance and SEO." url="https://atauragency.in/services/nextjs-web-development" />
+      <ServiceSchema
+        serviceType="Next.js Web Development"
+        description="Custom Next.js and React web development services for high performance and SEO."
+        url="https://atauragency.in/services/nextjs-web-development"
+        faqs={nextjsFaqs}
+      />
     </div>
   );
 }

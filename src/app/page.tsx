@@ -1,85 +1,155 @@
 import Navbar from "@/components/Navbar";
-import ImageSlider from "@/components/ImageSlider";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Services from "@/components/Services";
-import Pricing from "@/components/Pricing";
-import VideoDemo from "@/components/VideoDemo";
-import ClientWhispers from "@/components/ClientWhispers";
-import Contact from "@/components/Contact";
-import SEOKeywords from "@/components/SEOKeywords";
-import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
-import SuccessShowcase from "@/components/three/SuccessShowcase";
+import TrustBar from "@/components/TrustBar";
+import About from "@/components/About";
+import Services from "@/components/Services";
+import IndustrySolutions from "@/components/IndustrySolutions";
+import Projects from "@/components/Projects";
+import ProcessSection from "@/components/ProcessSection";
+import ClientWhispers from "@/components/ClientWhispers";
+import Pricing from "@/components/Pricing";
+import Contact from "@/components/Contact";
 import FAQSection from "@/components/FAQSection";
+import Footer from "@/components/Footer";
+import Link from "next/link";
 import { Metadata } from "next";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo-config";
+import { INITIAL_APPS_CATALOG } from "@/lib/appsCatalog";
 
 const homepageFaqs = [
   {
-    question: "What digital marketing services does Ataur Agency provide?",
-    answer: "We offer end-to-end digital solutions including AI automation, custom Next.js web development, performance advertising (Meta & Google Ads), SEO, and CGI advertising campaigns."
+    question: "How much does website development cost in India?",
+    answer:
+      "A custom Next.js business website typically starts at ₹25,000 INR ($499 USD) depending on page count, custom UI, and integrations. Full-stack web applications, e-commerce stores, and booking systems start at ₹65,000 INR ($1,200 USD) based on scoped modules.",
   },
   {
-    question: "Why choose Ataur Agency over a traditional marketing freelancer?",
-    answer: "Unlike solo freelancers, we provide a full-stack team of developers, automation experts, and performance marketers. This means you get enterprise-grade execution, faster turnarounds, and guaranteed ROI tracking."
+    question: "How long does it take to build a business website?",
+    answer:
+      "Most custom business websites take 2 to 4 weeks from discovery and architecture alignment through design, development, QA testing, and production launch.",
   },
   {
-    question: "Do you provide services outside of Jharkhand?",
-    answer: "Absolutely. While we are headquartered in Jamshedpur, Jharkhand, we serve clients globally and have a strong presence across Noida, Delhi NCR, and Pan-India."
+    question: "Does Ataur Agency provide international services?",
+    answer:
+      "Yes. Based in Jharkhand, India, Ataur Agency serves clients across India, the United States, the United Kingdom, the United Arab Emirates, Australia, and Canada with scheduled time-zone overlap and transparent USD or INR milestone billing.",
   },
   {
-    question: "How long does it take to see results from your performance marketing campaigns?",
-    answer: "Lead generation through Meta and Google Ads typically begins within 48 to 72 hours of campaign launch. For organic SEO and AEO growth, you can expect noticeable ranking improvements within 3 to 6 months."
+    question: "What is WhatsApp business automation and how can AI automation help?",
+    answer:
+      "WhatsApp and n8n workflow automation connect your website forms and ad campaigns directly to instant enquiry acknowledgements, lead qualification, CRM syncing, and team notifications—eliminating manual follow-up delays.",
   },
   {
-    question: "Do you offer customized packages for small businesses?",
-    answer: "Yes, we build highly scalable solutions tailored to your budget. Whether you need a simple lead-capture landing page or a full e-commerce ecosystem, we customize the scope to fit your business."
-  }
+    question: "Can Ataur Agency build custom CRM software and hotel booking websites?",
+    answer:
+      "Yes. We build custom RBAC CRM/ERP dashboards, multi-tenant SaaS products, and direct hotel booking platforms designed to reduce third-party booking commissions.",
+  },
 ];
 
-export const metadata: Metadata = {
-  title: "Ataur Agency | Top Digital Marketing & Web Agency in India",
-  description: "Boost your online presence with Ataur Agency. We offer expert digital marketing services and custom website agency solutions to scale your business globally.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Ataur Agency | Top Digital Marketing & Web Agency in India",
-    description: "Boost your online presence with Ataur Agency. We offer expert digital marketing services and custom website agency solutions to scale your business globally.",
-    url: "/",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    "Ataur Agency — We Build. We Automate. We Grow. | Web Development, AI Automation & Marketing",
+  description:
+    "Premium digital growth & technology partner helping ambitious businesses across India, USA, UK, UAE, Australia & Canada build high-performance websites, AI automation, and digital marketing systems.",
+  canonicalPath: "/",
+  keywords: [
+    "Web Development Company India",
+    "Next.js Development Agency",
+    "AI Automation Agency",
+    "Website Development Company Ranchi",
+    "Digital Marketing Agency Jharkhand",
+    "Hotel Website Development",
+    "WhatsApp Automation Services",
+    "Custom CRM Development",
+    "SEO Services India",
+    "Web Development Agency Dubai",
+  ],
+  ogImage: `${SITE_URL}/og`,
+});
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#030303] text-gray-900 dark:text-white selection:bg-blue-500/30 selection:text-white relative overflow-hidden transition-colors duration-300">
-      {/* Unified Technology Theme Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        {/* SVG Grid Overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-100 dark:opacity-30" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.015)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1e1b4b_1px,transparent_1px),linear-gradient(to_bottom,#1e1b4b_1px,transparent_1px)] bg-[size:16rem_16rem] opacity-100 dark:opacity-[0.05]" />
-        
-        {/* Technology Glow Blobs */}
-        <div className="absolute top-[20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-blue-500/5 dark:bg-blue-900/10 blur-[150px] opacity-70" />
-        <div className="absolute top-[50%] right-[-10%] w-[650px] h-[650px] rounded-full bg-purple-500/5 dark:bg-purple-900/10 blur-[150px] opacity-70" />
-        <div className="absolute bottom-[20%] left-[5%] w-[600px] h-[600px] rounded-full bg-indigo-500/5 dark:bg-indigo-900/10 blur-[150px] opacity-60" />
-      </div>
-
-      <div className="relative z-10">
-        <Navbar />
+    <div className="min-h-screen bg-white dark:bg-[#050816] text-slate-900 dark:text-white transition-colors duration-300">
+      <Navbar />
+      <main>
+        {/* B. Hero Section */}
         <Hero />
+
+        {/* C. Trust & Expertise */}
+        <TrustBar />
+
+        {/* D. About Ataur Agency */}
         <About />
-        <SEOKeywords />
-        <SuccessShowcase />
-        <Projects />
+
+        {/* E. Main Services (3 Divisions) */}
         <Services />
-        <Pricing />
-        <VideoDemo />
+
+        {/* F. Industry Solutions */}
+        <IndustrySolutions />
+
+        {/* G. Portfolio & Case Studies */}
+        <Projects />
+
+        {/* H. Process Section */}
+        <ProcessSection />
+
+        {/* I. Client Delivery & Standards */}
         <ClientWhispers />
+
+        {/* J. Pricing (INR & USD) */}
+        <Pricing />
+
+        {/* Preserved Micro-Apps Marketplace Spotlight */}
+        <section className="py-20 bg-white dark:bg-[#050816] border-b border-slate-200/80 dark:border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl p-8 md:p-10 bg-slate-50 dark:bg-[#0b1224] border border-slate-200 dark:border-white/10 space-y-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="max-w-2xl">
+                  <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+                    Internal Products • SaaS Micro-Apps
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-black mt-1">
+                    Explore the Ataur Agency Apps Marketplace
+                  </h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                    10 installable PWA business and productivity utilities with interactive live demos and lifetime software licenses starting at ₹99.
+                  </p>
+                </div>
+                <Link
+                  href="/apps"
+                  className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0 w-fit"
+                >
+                  Open Apps Marketplace →
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {INITIAL_APPS_CATALOG.map((app) => (
+                  <Link
+                    key={app.slug}
+                    href={`/apps/${app.slug}`}
+                    className="p-3 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-blue-500/40 transition-colors"
+                  >
+                    <p className="font-bold text-xs truncate">{app.name}</p>
+                    <p className="text-[11px] text-blue-600 dark:text-blue-400 font-bold mt-0.5">
+                      ₹{app.price} • Live Demo
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* K. Final Conversion + Lead Generation Form */}
         <Contact />
-        <FAQSection faqs={homepageFaqs} title="Homepage FAQs" subtitle="Common questions about partnering with Ataur Agency" />
-        <Footer />
-      </div>
+
+        {/* Answer-First AEO FAQs */}
+        <FAQSection
+          faqs={homepageFaqs}
+          title="Frequently Asked Questions"
+          subtitle="Clear, factual answers on website cost, timelines, international delivery, and automation"
+        />
+      </main>
+      {/* L. Professional Footer */}
+      <Footer />
     </div>
   );
 }

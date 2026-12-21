@@ -1,53 +1,67 @@
 import Navbar from "@/components/Navbar";
 import About from "@/components/About";
-import Footer from "@/components/Footer";
+import ProcessSection from "@/components/ProcessSection";
 import FAQSection from "@/components/FAQSection";
+import Footer from "@/components/Footer";
 import { Metadata } from "next";
+import { SITE_URL, buildPageMetadata } from "@/lib/seo-config";
 
 const aboutFaqs = [
   {
     question: "Who is the founder of Ataur Agency?",
-    answer: "Ataur Agency was founded by MD Ataur Ansari, a digital marketing expert and full-stack developer passionate about helping businesses scale through technology and data-driven strategies."
+    answer:
+      "Ataur Agency was founded by MD Ataur Ansari, a full-stack web developer and digital growth strategist focused on Next.js web platforms, AI workflow automation, and performance marketing.",
   },
   {
-    question: "Where is Ataur Agency located?",
-    answer: "We are headquartered in Jamshedpur, Jharkhand. However, our digital capabilities allow us to serve a global clientele, with a strong focus on Noida, Delhi, and Pan-India markets."
+    question: "Where is Ataur Agency based and who do you serve?",
+    answer:
+      "Ataur Agency operates from Ranchi and Bokaro in Jharkhand, India, and works remotely with businesses across India, the United States, the United Kingdom, the UAE, Australia, and Canada.",
   },
   {
-    question: "What makes Ataur Agency different from other tech agencies?",
-    answer: "We focus on a modern tech stack like Next.js for extreme web performance, combined with advanced AI Automation systems to not just build websites, but create scalable business ecosystems."
+    question: "What makes Ataur Agency different from template freelancers?",
+    answer:
+      "We combine custom Next.js and TypeScript engineering with n8n workflow automation and conversion-tracked performance marketing under clear milestone delivery—with zero bloated page builders or hidden lock-ins.",
   },
-  {
-    question: "What industries does Ataur Agency specialize in?",
-    answer: "We partner with diverse industries including real estate, local clinics, retail, e-commerce, and fast-growing startups looking for aggressive digital growth and automation."
-  },
-  {
-    question: "How does Ataur Agency ensure client success?",
-    answer: "Client success is guaranteed through transparent data reporting, ROI-focused performance advertising, and continuous optimization of both organic SEO and paid media campaigns."
-  }
 ];
 
-export const metadata: Metadata = {
-  title: "Ataur Agency | About India's Leading Digital Marketing Agency",
-  description: "Ataur Agency, founded by MD Ataur Ansari, is a premier digital agency in India specializing in performance marketing and full-stack development.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "Ataur Agency | About India's Leading Digital Marketing Agency",
-    description: "Ataur Agency, founded by MD Ataur Ansari, is a premier digital agency in India specializing in performance marketing and full-stack development.",
-    url: "/about",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Ataur Agency — Technology & Digital Growth Partner",
+  description:
+    "Learn about Ataur Agency, founded by MD Ataur Ansari—delivering custom websites, AI automation, digital marketing, and business software for India and global markets.",
+  canonicalPath: "/about",
+  keywords: [
+    "About Ataur Agency",
+    "MD Ataur Ansari",
+    "Website Development Company Jharkhand",
+    "International Digital Growth Agency",
+  ],
+  ogImage: `${SITE_URL}/og`,
+});
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white dark:bg-[#050816] text-slate-900 dark:text-white">
       <Navbar />
-      <About />
-      <div className="bg-[#030303]">
-        <FAQSection faqs={aboutFaqs} title="About Ataur Agency FAQs" subtitle="Learn more about our mission and operations" />
-      </div>
+      <main className="pt-28">
+        <header className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-6">
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+            We Build. We Automate. We Grow.
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight mt-3 mb-4">
+            About Ataur Agency
+          </h1>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+            Helping ambitious businesses turn ideas into fast web software, intelligent automation, and measurable customer acquisition.
+          </p>
+        </header>
+        <About />
+        <ProcessSection />
+        <FAQSection
+          faqs={aboutFaqs}
+          title="About Ataur Agency FAQs"
+          subtitle="Direct answers about our leadership, global delivery, and engineering stack"
+        />
+      </main>
       <Footer />
     </div>
   );

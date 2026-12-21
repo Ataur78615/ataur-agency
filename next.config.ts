@@ -86,13 +86,25 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "www.b2btrips.in",
-      },
-      {
-        protocol: "https",
         hostname: "www.hotelupwala.com",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), geolocation=(self), microphone=()",
+          },
+        ],
+      },
+    ];
   },
   typescript: {
     ignoreBuildErrors: true,
@@ -100,3 +112,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());

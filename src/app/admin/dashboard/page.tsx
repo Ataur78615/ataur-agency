@@ -26,9 +26,11 @@ import {
     FileText,
     SearchCheck,
     Globe,
-    MessageCircle
+    MessageCircle,
+    Package
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import AdminMarketplacePanel from "@/components/admin/AdminMarketplacePanel";
 
 export default function AdminDashboard() {
     const [activeTab, setActiveTab] = useState("overview");
@@ -271,6 +273,13 @@ export default function AdminDashboard() {
                                         {audits.length}
                                     </span>
                                 </button>
+                                <button 
+                                    onClick={() => { setActiveTab("marketplace"); setIsSidebarOpen(false); }}
+                                    className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all font-bold text-sm ${activeTab === "marketplace" ? 'bg-blue-600 text-white shadow-xl shadow-blue-100' : 'text-gray-500 hover:bg-gray-50'}`}
+                                >
+                                    <Package className="w-5 h-5" />
+                                    Apps Marketplace
+                                </button>
                             </nav>
 
                             <div className="mt-auto pt-6 border-t border-gray-100">
@@ -343,6 +352,13 @@ export default function AdminDashboard() {
                         <span className={`ml-auto px-2 py-0.5 rounded-lg text-[10px] ${activeTab === "audits" ? 'bg-white/20' : 'bg-gray-100'}`}>
                             {audits.length}
                         </span>
+                    </button>
+                    <button 
+                        onClick={() => setActiveTab("marketplace")}
+                        className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all font-bold text-sm ${activeTab === "marketplace" ? 'bg-blue-600 text-white shadow-xl shadow-blue-100' : 'text-gray-500 hover:bg-gray-50'}`}
+                    >
+                        <Package className="w-5 h-5" />
+                        Apps Marketplace
                     </button>
                 </nav>
 
@@ -1017,6 +1033,17 @@ export default function AdminDashboard() {
                                     )}
                                 </div>
                             </div>
+                        </motion.div>
+                    )}
+
+                    {activeTab === "marketplace" && (
+                        <motion.div
+                            key="marketplace"
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            exit={{ opacity: 0, x: -20 }}
+                        >
+                            <AdminMarketplacePanel authHeader={typeof window !== "undefined" ? localStorage.getItem("admin_auth") || "" : ""} />
                         </motion.div>
                     )}
                 </AnimatePresence>

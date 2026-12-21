@@ -6,11 +6,11 @@ import { ChevronRight } from "lucide-react";
 
 export default function DynamicBreadcrumb() {
   const pathname = usePathname();
-  
+
   if (pathname === "/") return null; // Don't show on homepage
 
   const segments = pathname.split("/").filter(Boolean);
-  
+
   const breadcrumbList = segments.map((segment, index) => {
     const url = `/${segments.slice(0, index + 1).join("/")}`;
     // Format the segment to be human-readable (e.g., "ai-automation" -> "AI Automation")
@@ -25,7 +25,7 @@ export default function DynamicBreadcrumb() {
         return word.charAt(0).toUpperCase() + word.slice(1);
       })
       .join(" ");
-      
+
     return { name, url };
   });
 
