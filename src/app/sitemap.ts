@@ -38,9 +38,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services/seo",
     "/services/ai-automation",
     "/services/whatsapp-automation",
+    "/services/business-process-automation",
     "/services/ecommerce-development",
     "/services/custom-software-development",
     "/services/cybersecurity",
+    "/services/penetration-testing",
+    "/services/website-security-hardening",
     "/services/ai-n8n-lead-automation",
     "/services/cyber-security",
     "/services/digital-growth-solutions",
@@ -55,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const industryRoutes = [
+    "/industries/real-estate",
     "/industries/hospitality",
     "/industries/healthcare",
     "/industries/education",

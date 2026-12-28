@@ -44,7 +44,7 @@ export default function IndustrySolutions() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {INDUSTRIES_DATA.map((ind) => {
             const Icon = industryIcons[ind.slug] || Building2;
-            const detailHref = ["hospitality", "healthcare", "education", "ecommerce", "startups"].includes(ind.slug)
+            const detailHref = ["real-estate", "hospitality", "healthcare", "education", "ecommerce", "startups"].includes(ind.slug)
               ? `/industries/${ind.slug}`
               : `/industries#${ind.slug}`;
             return (

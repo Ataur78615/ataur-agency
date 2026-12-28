@@ -1,28 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   CheckCircle2,
   Lock,
   ShieldCheck,
-  ShoppingBag,
   Star,
-  Loader2,
   Info,
   KeyRound,
   HelpCircle,
   Sparkles,
 } from "lucide-react";
 import type { MarketplaceAppWithStats } from "@/lib/marketplaceService";
-import { LICENSE_PRICING_DISCLOSURE } from "@/lib/appsCatalog";
+import { INITIAL_APPS_CATALOG, LICENSE_PRICING_DISCLOSURE } from "@/lib/appsCatalog";
 import AppIcon from "./AppIcon";
 import AppScreenshotPreview from "./AppScreenshotPreview";
 import AppWorkspace from "./AppWorkspace";
 import PWAInstallButton from "./PWAInstallButton";
 import CustomerAuthModal, { AuthenticatedCustomer } from "./CustomerAuthModal";
-import { useAppCheckout, CheckoutResult } from "./useAppCheckout";
+import BuyAppButton, { type BuyAppSuccessPayload } from "@/components/BuyAppButton";
 
 interface ReviewItem {
   _id: string;
@@ -55,8 +53,9 @@ export default function AppDetailView({
   const [licenseKey, setLicenseKey] = useState<string | null>(initialLicenseKey);
   const [customer, setCustomer] = useState<AuthenticatedCustomer | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [pendingBuy, setPendingBuy] = useState(false);
-  const [purchaseSuccess, setPurchaseSuccess] = useState<CheckoutResult | null>(null);
+  const [purchaseSuccess, setPurchaseSuccess] = useState<BuyAppSuccessPayload | null>(null);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const buyContainerRef = useRef<HTMLDivElement>(null);
 
   // Verified review form state
   const [rating, setRating] = useState(5);
@@ -65,10 +64,7 @@ export default function AppDetailView({
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [reviewMessage, setReviewMessage] = useState("");
 
-  const { startCheckout, processingSlug, checkoutError, clearCheckoutError } =
-    useAppCheckout();
-
-  const refreshAccess = async () => {
+  const refreshAccess = useCallback(async () => {
     try {
       const [meRes, detailRes] = await Promise.all([
         fetch("/api/auth/me"),
@@ -87,48 +83,46 @@ export default function AppDetailView({
     } catch {
       // ignore
     }
-  };
+  }, [app.slug]);
 
   useEffect(() => {
-    refreshAccess();
+    let active = true;
+    (async () => {
+      try {
+        const [meRes, detailRes] = await Promise.all([
+          fetch("/api/auth/me"),
+          fetch(`/api/apps/${app.slug}`),
+        ]);
+        if (!active) return;
+        if (meRes.ok) {
+          const me = await meRes.json();
+          if (active) setCustomer(me.user);
+        }
+        if (detailRes.ok) {
+          const d = await detailRes.json();
+          if (active) {
+            setIsLicensed(Boolean(d.isLicensed));
+            setLicenseKey(d.license?.licenseKey || null);
+            if (d.reviews) setReviews(d.reviews);
+          }
+        }
+      } catch {
+        // ignore
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, [app.slug]);
 
   const handleBuy = () => {
-    clearCheckoutError();
-    if (!customer) {
-      setPendingBuy(true);
-      setAuthModalOpen(true);
-      return;
-    }
-    startCheckout({
-      appSlug: app.slug,
-      onRequireAuth: () => {
-        setPendingBuy(true);
-        setAuthModalOpen(true);
-      },
-      onSuccess: (res) => {
-        setPurchaseSuccess(res);
-        setIsLicensed(true);
-        setLicenseKey(res.licenseKey);
-      },
-    });
+    setCheckoutError(null);
+    buyContainerRef.current?.querySelector("button")?.click();
   };
 
   const handleAuthComplete = (user: AuthenticatedCustomer) => {
     setCustomer(user);
     refreshAccess();
-    if (pendingBuy) {
-      setPendingBuy(false);
-      startCheckout({
-        appSlug: app.slug,
-        onRequireAuth: () => setAuthModalOpen(true),
-        onSuccess: (res) => {
-          setPurchaseSuccess(res);
-          setIsLicensed(true);
-          setLicenseKey(res.licenseKey);
-        },
-      });
-    }
   };
 
   const handleReviewSubmit = async (e: React.FormEvent) => {
@@ -151,8 +145,10 @@ export default function AppDetailView({
       setReviewComment("");
       setReviewMessage("Thank you! Your verified customer review is published.");
       refreshAccess();
-    } catch (err: any) {
-      setReviewMessage(err.message);
+    } catch (err: unknown) {
+      setReviewMessage(
+        err instanceof Error ? err.message : "Failed to submit review"
+      );
     } finally {
       setReviewSubmitting(false);
     }
@@ -239,22 +235,27 @@ export default function AppDetailView({
               <p className="text-[11px] text-gray-500 dark:text-gray-400">
                 Suggested one-time lifetime software license price.
               </p>
-              <button
-                type="button"
-                disabled={processingSlug === app.slug}
-                onClick={handleBuy}
-                className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 cursor-pointer disabled:opacity-60"
-              >
-                {processingSlug === app.slug ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" /> Opening Razorpay...
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag size={16} /> Purchase License — ₹{app.price}
-                  </>
-                )}
-              </button>
+              <div ref={buyContainerRef}>
+                <BuyAppButton
+                  slug={app.slug}
+                  appName={app.name}
+                  price={app.price}
+                  label={`Purchase License — ₹${app.price}`}
+                  prefill={
+                    customer
+                      ? { name: customer.name, email: customer.email }
+                      : undefined
+                  }
+                  className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 cursor-pointer disabled:opacity-60"
+                  onSuccess={(res) => {
+                    setCheckoutError(null);
+                    setPurchaseSuccess(res);
+                    setIsLicensed(true);
+                    setLicenseKey(res.licenseKey || res.purchaseId);
+                  }}
+                  onError={(msg) => setCheckoutError(msg)}
+                />
+              </div>
               <p className="text-[10px] text-gray-400 leading-relaxed">
                 {app.thirdPartyDisclosure}
               </p>
@@ -262,6 +263,12 @@ export default function AppDetailView({
           )}
         </div>
       </section>
+
+      {app.slug === "ai-health-tracker" && (
+        <aside className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-gray-800 dark:text-gray-200 leading-relaxed">
+          <strong>Medical & Wellness Disclaimer:</strong> Ataur AI Health Tracker is a general personal wellness and lifestyle tracking utility only. It does <strong>not</strong> provide medical diagnosis, clinical advice, or treatment, and is not a substitute for a qualified healthcare professional.
+        </aside>
+      )}
 
       {checkoutError && (
         <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-sm font-semibold text-red-600">
@@ -271,16 +278,25 @@ export default function AppDetailView({
 
       {purchaseSuccess && (
         <div className="p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-sm font-bold text-emerald-700 dark:text-emerald-300">
-          License Activated! Key: <code className="font-mono">{purchaseSuccess.licenseKey}</code>. Full mode is now unlocked below.
+          Payment Verified!{" "}
+          {purchaseSuccess.licenseKey ? (
+            <>
+              License Key: <code className="font-mono">{purchaseSuccess.licenseKey}</code>.{" "}
+            </>
+          ) : (
+            <>
+              Purchase ID: <code className="font-mono">{purchaseSuccess.purchaseId}</code>.{" "}
+            </>
+          )}
+          Full mode is now unlocked below.
         </div>
       )}
 
       {/* Interactive App Workspace / Live Demo */}
       <section className="rounded-3xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 overflow-hidden shadow-lg">
         <div
-          className={`px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 dark:border-white/10 ${
-            isLicensed ? "bg-emerald-500/10" : "bg-blue-500/10"
-          }`}
+          className={`px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 dark:border-white/10 ${isLicensed ? "bg-emerald-500/10" : "bg-blue-500/10"
+            }`}
         >
           <div className="flex items-center gap-2">
             <Sparkles size={16} className={isLicensed ? "text-emerald-600" : "text-blue-600"} />
@@ -471,33 +487,62 @@ export default function AppDetailView({
         )}
       </section>
 
-      {/* FAQs */}
+      {/* FAQs (Answer-First) */}
       {app.faqs.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-xl font-black flex items-center gap-2">
-            <HelpCircle size={18} className="text-blue-600" /> App FAQs
+            <HelpCircle size={18} className="text-blue-600" /> {app.name} FAQs
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {app.faqs.map((f) => (
-              <div
+              <article
                 key={f.question}
                 className="p-4 rounded-2xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10"
               >
                 <h3 className="text-sm font-bold">{f.question}</h3>
-                <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
+                <p className="faq-answer text-xs text-gray-600 dark:text-gray-300 mt-1 leading-relaxed">
                   {f.answer}
                 </p>
-              </div>
+              </article>
             ))}
           </div>
         </section>
       )}
 
+      {/* Related Micro-Apps & Agency Services Internal Links */}
+      <section className="p-6 rounded-3xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 space-y-4">
+        <h2 className="text-lg font-black">More Ataur Agency Micro-Apps & Custom Development</h2>
+        <div className="flex flex-wrap gap-2 text-xs font-bold">
+          {INITIAL_APPS_CATALOG.filter((other) => other.slug !== app.slug)
+            .slice(0, 5)
+            .map((other) => (
+              <Link
+                key={other.slug}
+                href={`/apps/${other.slug}`}
+                className="px-3 py-2 rounded-xl bg-gray-100 dark:bg-white/10 hover:bg-blue-500/15 hover:text-blue-600"
+              >
+                {other.name} (₹{other.price})
+              </Link>
+            ))}
+          <Link
+            href="/services/nextjs-web-development"
+            className="px-3 py-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400"
+          >
+            Custom Web & App Development
+          </Link>
+          <Link
+            href="/services/ai-n8n-lead-automation"
+            className="px-3 py-2 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400"
+          >
+            AI & n8n Automation
+          </Link>
+        </div>
+      </section>
+
       <CustomerAuthModal
         isOpen={authModalOpen}
         onClose={() => {
           setAuthModalOpen(false);
-          setPendingBuy(false);
         }}
         onAuthenticated={handleAuthComplete}
         contextNote={`Sign in or create an account to purchase ${app.name}.`}

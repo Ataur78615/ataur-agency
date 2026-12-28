@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import connectToDatabase from "@/lib/mongodb";
+import connectToDatabase, { classifyMongoError } from "@/lib/mongodb";
 import MarketplaceApp from "@/models/MarketplaceApp";
 import MarketplaceSettings from "@/models/MarketplaceSettings";
 import AppPurchase from "@/models/AppPurchase";
@@ -42,15 +42,28 @@ export interface MarketplaceAppWithStats extends AppCatalogItem {
   purchaseCount?: number;
 }
 
+export interface MarketplaceFeedResult {
+  apps: MarketplaceAppWithStats[];
+  dbConnected: boolean;
+  dbNotice?: string;
+}
+
 export async function getPublicMarketplaceApps(
   includeDisabled = false
 ): Promise<MarketplaceAppWithStats[]> {
+  const feed = await getMarketplaceFeed(includeDisabled);
+  return feed.apps;
+}
+
+export async function getMarketplaceFeed(
+  includeDisabled = false
+): Promise<MarketplaceFeedResult> {
   try {
     await ensureMarketplaceSeeded();
     const query = includeDisabled ? {} : { isEnabled: true };
     const docs = await MarketplaceApp.find(query)
       .sort({ sortOrder: 1, name: 1 })
-      .lean();
+      .lean<Array<Partial<AppCatalogItem> & { slug: string; name: string }>>();
 
     const reviewStats = await AppReview.aggregate([
       { $match: { isApproved: true, isVerifiedPurchase: true } },
@@ -74,45 +87,52 @@ export async function getPublicMarketplaceApps(
       });
     }
 
-    return docs.map((doc: any) => {
-      const stat = statsMap.get(doc.slug) || {
-        averageRating: 0,
-        reviewCount: 0,
-      };
-      return {
-        slug: doc.slug,
-        name: doc.name,
-        shortName: doc.shortName,
-        tagline: doc.tagline,
-        description: doc.description,
-        category: doc.category,
-        price: doc.price,
-        originalPrice: doc.originalPrice,
-        iconName: doc.iconName,
-        accentGradient: doc.accentGradient,
-        accentColor: doc.accentColor,
-        badge: doc.badge || "",
-        features: doc.features || [],
-        demoHighlights: doc.demoHighlights || [],
-        screenshots: doc.screenshots || [],
-        requiresPermissions: doc.requiresPermissions || [],
-        thirdPartyDisclosure: doc.thirdPartyDisclosure,
-        faqs: doc.faqs || [],
-        sortOrder: doc.sortOrder ?? 10,
-        isEnabled: doc.isEnabled !== false,
-        averageRating: stat.averageRating,
-        reviewCount: stat.reviewCount,
-      };
-    });
+    const apps = docs.map((doc) => {
+        const stat = statsMap.get(doc.slug) || {
+          averageRating: 0,
+          reviewCount: 0,
+        };
+        return {
+          slug: doc.slug,
+          name: doc.name,
+          shortName: doc.shortName || doc.name,
+          tagline: doc.tagline || "",
+          description: doc.description || "",
+          category: (doc.category || "Utilities") as AppCatalogItem["category"],
+          price: doc.price ?? 99,
+          originalPrice: doc.originalPrice ?? 99,
+          iconName: doc.iconName || "qr",
+          accentGradient: doc.accentGradient || "from-blue-600 to-indigo-600",
+          accentColor: doc.accentColor || "#2563eb",
+          badge: doc.badge || "",
+          features: doc.features || [],
+          demoHighlights: doc.demoHighlights || [],
+          screenshots: doc.screenshots || [],
+          requiresPermissions: doc.requiresPermissions || [],
+          thirdPartyDisclosure: doc.thirdPartyDisclosure || "",
+          faqs: doc.faqs || [],
+          sortOrder: doc.sortOrder ?? 10,
+          isEnabled: doc.isEnabled !== false,
+          averageRating: stat.averageRating,
+          reviewCount: stat.reviewCount,
+        };
+      });
+
+    return { apps, dbConnected: true };
   } catch (error) {
-    console.error("Failed to fetch marketplace apps from DB:", error);
-    return INITIAL_APPS_CATALOG.filter((a) => includeDisabled || a.isEnabled).map(
-      (app) => ({
-        ...app,
-        averageRating: 0,
-        reviewCount: 0,
-      })
-    );
+    const diag = classifyMongoError(error);
+    console.error("[Marketplace] Falling back to static catalog:", diag.message, error);
+    return {
+      apps: INITIAL_APPS_CATALOG.filter((a) => includeDisabled || a.isEnabled).map(
+        (app) => ({
+          ...app,
+          averageRating: 0,
+          reviewCount: 0,
+        })
+      ),
+      dbConnected: false,
+      dbNotice: diag.message,
+    };
   }
 }
 
@@ -122,9 +142,11 @@ export async function getMarketplaceAppBySlug(
 ): Promise<MarketplaceAppWithStats | null> {
   try {
     await ensureMarketplaceSeeded();
-    const query: any = { slug };
+    const query: Record<string, unknown> = { slug };
     if (!includeDisabled) query.isEnabled = true;
-    const doc: any = await MarketplaceApp.findOne(query).lean();
+    const doc = await MarketplaceApp.findOne(query).lean<
+      (Partial<AppCatalogItem> & { slug: string; name: string }) | null
+    >();
     if (!doc) return null;
 
     const reviewStats = await AppReview.aggregate([
@@ -142,21 +164,21 @@ export async function getMarketplaceAppBySlug(
     return {
       slug: doc.slug,
       name: doc.name,
-      shortName: doc.shortName,
-      tagline: doc.tagline,
-      description: doc.description,
-      category: doc.category,
-      price: doc.price,
-      originalPrice: doc.originalPrice,
-      iconName: doc.iconName,
-      accentGradient: doc.accentGradient,
-      accentColor: doc.accentColor,
+      shortName: doc.shortName || doc.name,
+      tagline: doc.tagline || "",
+      description: doc.description || "",
+      category: (doc.category || "Utilities") as AppCatalogItem["category"],
+      price: doc.price ?? 99,
+      originalPrice: doc.originalPrice ?? 99,
+      iconName: doc.iconName || "qr",
+      accentGradient: doc.accentGradient || "from-blue-600 to-indigo-600",
+      accentColor: doc.accentColor || "#2563eb",
       badge: doc.badge || "",
       features: doc.features || [],
       demoHighlights: doc.demoHighlights || [],
       screenshots: doc.screenshots || [],
       requiresPermissions: doc.requiresPermissions || [],
-      thirdPartyDisclosure: doc.thirdPartyDisclosure,
+      thirdPartyDisclosure: doc.thirdPartyDisclosure || "",
       faqs: doc.faqs || [],
       sortOrder: doc.sortOrder ?? 10,
       isEnabled: doc.isEnabled !== false,
@@ -192,7 +214,7 @@ export async function activateLicenseForPurchase(params: {
 }) {
   await connectToDatabase();
 
-  const purchase: any = await AppPurchase.findById(params.purchaseId);
+  const purchase = await AppPurchase.findById(params.purchaseId);
   if (!purchase) {
     throw new Error("Purchase record not found");
   }
@@ -251,13 +273,14 @@ export async function activateLicenseForPurchase(params: {
         activatedAt: new Date(),
       });
       break;
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const mongoErr = err as { code?: number; keyPattern?: Record<string, unknown> };
       // Unique purchaseId collision means concurrent request won the race
-      if (err?.code === 11000 && err?.keyPattern?.purchaseId) {
+      if (mongoErr?.code === 11000 && mongoErr?.keyPattern?.purchaseId) {
         license = await AppLicense.findOne({ purchaseId: purchase._id });
         break;
       }
-      if (err?.code === 11000 && err?.keyPattern?.licenseKey) {
+      if (mongoErr?.code === 11000 && mongoErr?.keyPattern?.licenseKey) {
         continue;
       }
       throw err;

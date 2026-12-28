@@ -279,7 +279,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       },
       {
         name: "Business Process Automation",
-        slug: "/services/ai-automation",
+        slug: "/services/business-process-automation",
         summary: "Automated invoicing, notifications, and spreadsheet/DB syncing.",
       },
       {
@@ -289,12 +289,12 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       },
       {
         name: "Authorized Penetration Testing",
-        slug: "/services/cybersecurity",
+        slug: "/services/penetration-testing",
         summary: "Scoped OWASP security testing with written authorization.",
       },
       {
         name: "Website Security Hardening",
-        slug: "/services/cybersecurity",
+        slug: "/services/website-security-hardening",
         summary: "Input validation, rate limiting, and session security fixes.",
       },
     ],
@@ -548,6 +548,138 @@ export const SERVICE_PAGES_DATA: Record<string, ServiceDetailSpec> = {
         question: "Do you sign NDAs and provide source code handover?",
         answer:
           "Yes. Client intellectual property and custom source code ownership are clearly defined in our project agreement prior to kickoff.",
+      },
+    ],
+  },
+  "ai-n8n-lead-automation": {
+    slug: "ai-n8n-lead-automation",
+    title: "AI Customer Support & Lead Follow-ups",
+    division: "AI Automation & Cybersecurity",
+    headline: "24/7 Intelligent Enquiry Triage & Multi-Channel Lead Follow-up Flows",
+    description:
+      "Deploy guarded AI support and n8n follow-up flows that answer verified FAQs round the clock, classify buyer readiness into Qualified or Booked stages, and route warm briefs cleanly to your team.",
+    benefits: [
+      "Zero lost leads outside regular office hours or weekends",
+      "Consistent pre-qualification before human sales advisors join the thread",
+      "Opt-in follow-up reminders pausing automatically once a call is booked",
+      "Complete conversation context synced into CRM or Google Sheets",
+    ],
+    deliverables: [
+      "Verified FAQ knowledge base & strict non-hallucination guardrails",
+      "24/7 AI triage node + WhatsApp/web enquiry routing",
+      "Qualified & Booked CRM stage synchronization",
+      "Human handoff alerts & monitoring documentation",
+    ],
+    technologies: ["AI Agents", "WhatsApp Business API", "n8n", "Google Calendar", "Next.js", "CRM"],
+    faqs: [
+      {
+        question: "Does AI Customer Support replace human staff completely?",
+        answer:
+          "No. AI handles initial triage, repetitive FAQs, and scheduling while routing nuanced or high-value enquiries cleanly to your team with full context.",
+      },
+      {
+        question: "How do you prevent AI from making unauthorized price promises?",
+        answer:
+          "We pair strict prompt guardrails with verified pricing ranges and automatic human escalation triggers.",
+      },
+    ],
+  },
+  "business-process-automation": {
+    slug: "business-process-automation",
+    title: "Business Process Automation",
+    division: "AI Automation & Cybersecurity",
+    headline: "Sync Invoices, Spreadsheets, Payments & Operational Databases Automatically",
+    description:
+      "Eliminate manual spreadsheet re-entry and disconnected back-office steps with event-driven REST bridges, GST/tax PDF automation, and real-time database synchronization.",
+    benefits: [
+      "Instant automated GST/tax invoice PDFs after confirmed transactions",
+      "Eliminate manual CSV uploads and cross-sheet transcription errors",
+      "Scheduled management summaries without manual spreadsheet assembly",
+      "Idempotent error handling with clean audit trails",
+    ],
+    deliverables: [
+      "Back-office workflow audit & bridge specification",
+      "Automated PDF invoice/receipt generation & webhook triggers",
+      "Bi-directional Google Sheets / SQL / MongoDB synchronization",
+      "Alerting & retry configuration",
+    ],
+    technologies: ["Next.js APIs", "n8n", "MongoDB", "PostgreSQL", "Google Sheets", "Razorpay"],
+    faqs: [
+      {
+        question: "Which back-office tasks can Business Process Automation handle?",
+        answer:
+          "GST invoicing, Razorpay/Stripe payment reconciliation, client onboarding checklists, inventory alerts, and recurring operations summaries.",
+      },
+      {
+        question: "Can it work alongside Google Sheets and Excel workflows?",
+        answer:
+          "Yes. Data syncs cleanly between structured Google Sheets rows and your central PostgreSQL or MongoDB database.",
+      },
+    ],
+  },
+  "penetration-testing": {
+    slug: "penetration-testing",
+    title: "Authorized Penetration Testing",
+    division: "AI Automation & Cybersecurity",
+    headline: "Scoped, Human-Led OWASP Security Testing Under Written Authorization",
+    description:
+      "Validate your web applications, APIs, authentication boundaries, and firewall configurations against realistic OWASP Top 10 attack paths—strictly under signed owner permission.",
+    benefits: [
+      "Identify chained business-logic, IDOR, and RBAC bypass vulnerabilities",
+      "Zero false-positive fluff with clear, reproducible proof notes",
+      "Controlled execution protecting staging or scheduled production windows",
+      "Included post-fix verification re-testing",
+    ],
+    deliverables: [
+      "Signed authorization & defined testing rules of engagement",
+      "Manual OWASP Web & API Top 10 security verification",
+      "Prioritized executive & developer remediation report",
+      "Post-remediation verification re-test",
+    ],
+    technologies: ["OWASP WSTG", "API Top 10", "RBAC Testing", "Rate-Limit Verification", "Next.js"],
+    faqs: [
+      {
+        question: "What permission is needed before Authorized Penetration Testing?",
+        answer:
+          "A signed written authorization agreement from the asset owner specifying exact URLs, test accounts, and approved testing windows is strictly mandatory.",
+      },
+      {
+        question: "Do you provide remediation verification after fixes are pushed?",
+        answer:
+          "Yes. Once your engineering team applies patches, we re-test the affected endpoints to confirm resolution.",
+      },
+    ],
+  },
+  "website-security-hardening": {
+    slug: "website-security-hardening",
+    title: "Website Security Hardening",
+    division: "AI Automation & Cybersecurity",
+    headline: "Engineering-Level Application Hardening for Next.js, Node & APIs",
+    description:
+      "Lock down existing websites and SaaS applications with schema input validation, route rate limiting, strict Content Security Policy headers, RBAC enforcement, and secret-safe bundles.",
+    benefits: [
+      "Stop unthrottled brute-force and form spam across API endpoints",
+      "Prevent XSS, injection, and cross-user IDOR leaks with server-side guards",
+      "Enforce strict CSP, HSTS, X-Frame-Options, and Referrer-Policy headers",
+      "Harden webhook signatures (Razorpay/Stripe) and environment boundaries",
+    ],
+    deliverables: [
+      "API input validation & rate-limiting implementation",
+      "Next.js security headers & cookie flag hardening",
+      "Server-side session & RBAC ownership enforcement",
+      "Zero-regression build & QA verification",
+    ],
+    technologies: ["Next.js", "TypeScript", "CSP & Security Headers", "Rate Limiting", "OWASP"],
+    faqs: [
+      {
+        question: "Can you harden our existing live Next.js site without a rebuild?",
+        answer:
+          "Yes. We harden middleware, headers, auth checks, and API routes directly inside your existing codebase cleanly.",
+      },
+      {
+        question: "How fast can hardening fixes be deployed?",
+        answer:
+          "Most website security hardening engagements ship within 3 to 7 business days.",
       },
     ],
   },

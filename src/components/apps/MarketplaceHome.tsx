@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Search,
   Sparkles,
@@ -12,17 +13,17 @@ import {
   PackageCheck,
   ShieldCheck,
   Play,
-  ShoppingBag,
   Info,
   HelpCircle,
-  Loader2,
+  AlertTriangle,
+  RefreshCw,
 } from "lucide-react";
 import type { MarketplaceAppWithStats } from "@/lib/marketplaceService";
 import { LICENSE_PRICING_DISCLOSURE } from "@/lib/appsCatalog";
 import { MARKETPLACE_FAQS } from "@/lib/seo-config";
 import AppIcon from "./AppIcon";
 import CustomerAuthModal, { AuthenticatedCustomer } from "./CustomerAuthModal";
-import { useAppCheckout, CheckoutResult } from "./useAppCheckout";
+import BuyAppButton, { type BuyAppSuccessPayload } from "@/components/BuyAppButton";
 import PWAInstallButton from "./PWAInstallButton";
 
 interface MarketplaceHomeProps {
@@ -30,6 +31,8 @@ interface MarketplaceHomeProps {
   razorpayMode: "test" | "live" | "unconfigured";
   bannerNotice?: string;
   initialSearch?: string;
+  dbConnected?: boolean;
+  dbNotice?: string;
 }
 
 export default function MarketplaceHome({
@@ -37,20 +40,20 @@ export default function MarketplaceHome({
   razorpayMode,
   bannerNotice,
   initialSearch = "",
+  dbConnected = true,
+  dbNotice,
 }: MarketplaceHomeProps) {
+  const router = useRouter();
   const [apps, setApps] = useState<MarketplaceAppWithStats[]>(initialApps);
   const [search, setSearch] = useState(initialSearch);
   const [category, setCategory] = useState<string>("All");
   const [customer, setCustomer] = useState<AuthenticatedCustomer | null>(null);
   const [licensedSlugs, setLicensedSlugs] = useState<string[]>([]);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [pendingBuySlug, setPendingBuySlug] = useState<string | null>(null);
-  const [purchaseSuccess, setPurchaseSuccess] = useState<CheckoutResult | null>(null);
+  const [purchaseSuccess, setPurchaseSuccess] = useState<BuyAppSuccessPayload | null>(null);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
-  const { startCheckout, processingSlug, checkoutError, clearCheckoutError } =
-    useAppCheckout();
-
-  const refreshSessionAndApps = async () => {
+  const refreshSessionAndApps = useCallback(async () => {
     try {
       const [meRes, appsRes] = await Promise.all([
         fetch("/api/auth/me"),
@@ -59,7 +62,9 @@ export default function MarketplaceHome({
       if (meRes.ok) {
         const me = await meRes.json();
         setCustomer(me.user);
-        setLicensedSlugs((me.licenses || []).map((l: any) => l.appSlug));
+        setLicensedSlugs(
+          ((me.licenses || []) as Array<{ appSlug: string }>).map((l) => l.appSlug)
+        );
       }
       if (appsRes.ok) {
         const ad = await appsRes.json();
@@ -68,10 +73,36 @@ export default function MarketplaceHome({
     } catch {
       // keep initial SSR data
     }
-  };
+  }, []);
 
   useEffect(() => {
-    refreshSessionAndApps();
+    let active = true;
+    (async () => {
+      try {
+        const [meRes, appsRes] = await Promise.all([
+          fetch("/api/auth/me"),
+          fetch("/api/apps"),
+        ]);
+        if (!active) return;
+        if (meRes.ok) {
+          const me = await meRes.json();
+          if (!active) return;
+          setCustomer(me.user);
+          setLicensedSlugs(
+            ((me.licenses || []) as Array<{ appSlug: string }>).map((l) => l.appSlug)
+          );
+        }
+        if (appsRes.ok) {
+          const ad = await appsRes.json();
+          if (active && ad.apps) setApps(ad.apps);
+        }
+      } catch {
+        // keep initial SSR data
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = [
@@ -94,41 +125,9 @@ export default function MarketplaceHome({
     return matchesCategory && matchesQuery;
   });
 
-  const handleBuyClick = (slug: string) => {
-    clearCheckoutError();
-    if (!customer) {
-      setPendingBuySlug(slug);
-      setAuthModalOpen(true);
-      return;
-    }
-    startCheckout({
-      appSlug: slug,
-      onRequireAuth: () => {
-        setPendingBuySlug(slug);
-        setAuthModalOpen(true);
-      },
-      onSuccess: (res) => {
-        setPurchaseSuccess(res);
-        setLicensedSlugs((prev) => Array.from(new Set([...prev, res.appSlug])));
-      },
-    });
-  };
-
   const handleAuthDone = (user: AuthenticatedCustomer) => {
     setCustomer(user);
     refreshSessionAndApps();
-    if (pendingBuySlug) {
-      const slugToBuy = pendingBuySlug;
-      setPendingBuySlug(null);
-      startCheckout({
-        appSlug: slugToBuy,
-        onRequireAuth: () => setAuthModalOpen(true),
-        onSuccess: (res) => {
-          setPurchaseSuccess(res);
-          setLicensedSlugs((prev) => Array.from(new Set([...prev, res.appSlug])));
-        },
-      });
-    }
   };
 
   return (
@@ -209,6 +208,28 @@ export default function MarketplaceHome({
         </div>
       </section>
 
+      {!dbConnected && (
+        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle size={18} className="shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold">Catalog Fallback Mode Active</p>
+              <p className="text-xs opacity-90 mt-0.5">
+                {dbNotice ||
+                  "Live database connection is temporarily unavailable. Apps & demos remain accessible."}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => router.refresh()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold shrink-0 w-fit cursor-pointer hover:bg-amber-700"
+          >
+            <RefreshCw size={13} /> Retry Connection
+          </button>
+        </div>
+      )}
+
       {bannerNotice && (
         <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-sm font-semibold text-blue-700 dark:text-blue-300 flex items-center gap-2">
           <Info size={16} />
@@ -219,7 +240,7 @@ export default function MarketplaceHome({
       {checkoutError && (
         <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-sm font-semibold text-red-600 dark:text-red-400 flex items-center justify-between">
           <span>{checkoutError}</span>
-          <button type="button" onClick={clearCheckoutError} className="underline text-xs">
+          <button type="button" onClick={() => setCheckoutError(null)} className="underline text-xs cursor-pointer">
             Dismiss
           </button>
         </div>
@@ -229,12 +250,21 @@ export default function MarketplaceHome({
         <div className="p-6 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="text-sm font-black text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
-              <CheckCircle2 size={18} /> Payment Verified & License Activated for {purchaseSuccess.appName}!
+              <CheckCircle2 size={18} /> Payment Verified & Access Unlocked for {purchaseSuccess.appName}!
             </p>
             <p className="text-xs text-gray-700 dark:text-gray-300">
-              License Key:{" "}
+              {purchaseSuccess.licenseKey ? (
+                <>
+                  License Key:{" "}
+                  <code className="px-2 py-0.5 rounded bg-white dark:bg-black/40 font-mono font-bold">
+                    {purchaseSuccess.licenseKey}
+                  </code>{" "}
+                  •{" "}
+                </>
+              ) : null}
+              Purchase Ref:{" "}
               <code className="px-2 py-0.5 rounded bg-white dark:bg-black/40 font-mono font-bold">
-                {purchaseSuccess.licenseKey}
+                {purchaseSuccess.purchaseId}
               </code>{" "}
               • Payment ID: {purchaseSuccess.paymentId}
             </p>
@@ -294,7 +324,6 @@ export default function MarketplaceHome({
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredApps.map((app) => {
           const isOwned = licensedSlugs.includes(app.slug);
-          const isProcessing = processingSlug === app.slug;
 
           return (
             <div
@@ -393,19 +422,24 @@ export default function MarketplaceHome({
                       Launch <ArrowRight size={13} />
                     </Link>
                   ) : (
-                    <button
-                      type="button"
-                      disabled={isProcessing}
-                      onClick={() => handleBuyClick(app.slug)}
-                      className="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-60"
-                    >
-                      {isProcessing ? (
-                        <Loader2 size={13} className="animate-spin" />
-                      ) : (
-                        <ShoppingBag size={13} />
-                      )}
-                      Buy ₹{app.price}
-                    </button>
+                    <BuyAppButton
+                      slug={app.slug}
+                      appName={app.name}
+                      price={app.price}
+                      prefill={
+                        customer
+                          ? { name: customer.name, email: customer.email }
+                          : undefined
+                      }
+                      onSuccess={(res) => {
+                        setCheckoutError(null);
+                        setPurchaseSuccess(res);
+                        setLicensedSlugs((prev) =>
+                          Array.from(new Set([...prev, res.appSlug]))
+                        );
+                      }}
+                      onError={(msg) => setCheckoutError(msg)}
+                    />
                   )}
                 </div>
               </div>
@@ -483,7 +517,6 @@ export default function MarketplaceHome({
         isOpen={authModalOpen}
         onClose={() => {
           setAuthModalOpen(false);
-          setPendingBuySlug(null);
         }}
         onAuthenticated={handleAuthDone}
         contextNote="Create an account or sign in to link your software license & payment receipt."

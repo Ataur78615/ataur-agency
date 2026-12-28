@@ -1,7 +1,7 @@
 # Ataur Agency
 
 > Ataur Agency (https://atauragency.in/) — "We Build. We Automate. We Grow."
-> Premium digital growth & technology partner based in Ranchi & Bokaro, Jharkhand, India, serving businesses across India, the United States, the United Kingdom, the United Arab Emirates, Australia, and Canada.
+> Premium digital growth, 3D interactive web engineering, AI automation, and cybersecurity partner based in Ranchi & Bokaro, Jharkhand, India, serving businesses across India, the United States, the United Kingdom, the United Arab Emirates, Australia, and Canada.
 
 ## Brand & Contact Facts
 - **Brand Name**: Ataur Agency
@@ -10,33 +10,38 @@
 - **Primary Base**: Ranchi & Bokaro, Jharkhand, India
 - **Target Markets**: India, USA, UK, UAE, Australia, Canada
 - **Email**: atauragency@gmail.com
-- **WhatsApp / Phone**: +91 7250570798
+- **WhatsApp / Phone**: +91 7250570798 (https://wa.me/917250570798)
+- **Core Stack & Integrations**: Next.js, React, Three.js / React Three Fiber, WhatsApp Business API, n8n, Meta Ads, Google Ads, Google Calendar, CRM (HubSpot / Zoho / Custom), MongoDB, PostgreSQL, Razorpay, OWASP.
 
 ## Three Core Divisions & Service Pages
-### 1. Technology & Software Development
-- Web Development (https://atauragency.in/services/web-development)
+### Division 01: Technology & Software Development
+- Business Website Development (https://atauragency.in/services/web-development)
 - Next.js & React Development (https://atauragency.in/services/nextjs-web-development)
 - E-commerce Development (https://atauragency.in/services/ecommerce-development)
 - Custom CRM, ERP & SaaS Development (https://atauragency.in/services/custom-software-development)
 
-### 2. Digital Growth & Marketing
+### Division 02: Digital Growth & Marketing
 - SEO, Local SEO, AEO & GEO (https://atauragency.in/services/seo)
-- Digital Marketing & Paid Ads (https://atauragency.in/services/digital-marketing)
+- Digital Marketing & Performance Advertising (https://atauragency.in/services/digital-marketing)
 - Google Business Profile Optimization (https://atauragency.in/services/google-business-profile)
 - Performance Marketing (https://atauragency.in/services/performance-marketing)
 - Social Media Handling (https://atauragency.in/services/social-media-handling) & UGC/CGI Ads (https://atauragency.in/services/ugc-cgi-ads)
 
-### 3. AI Automation & Cybersecurity
-- AI & n8n Workflow Automation (https://atauragency.in/services/ai-automation)
-- AI WhatsApp Business Automation (https://atauragency.in/services/whatsapp-automation)
-- Authorized Cybersecurity Audits & Penetration Testing (https://atauragency.in/services/cybersecurity)
+### Division 03: AI Automation & Cybersecurity
+- **AI WhatsApp Automation** (https://atauragency.in/services/whatsapp-automation): Instant automated WhatsApp Business API replies (<10s), requirement qualification, Google Calendar consultation booking, and CRM syncing.
+- **n8n Workflow Automation** (https://atauragency.in/services/ai-automation): Multi-step Webhook -> AI Agent -> Switch -> CRM / Email / Google Sheets orchestration pipelines.
+- **AI Customer Support & Lead Follow-ups** (https://atauragency.in/services/ai-n8n-lead-automation): 24/7 guarded AI enquiry triage routing leads into Qualified or Booked stages with scheduled follow-ups.
+- **Business Process Automation** (https://atauragency.in/services/business-process-automation): Automated GST/tax PDF invoices, Razorpay/Stripe payment reconciliation, spreadsheets, and database syncing.
+- **Authorized Website Security Audits** (https://atauragency.in/services/cybersecurity): Pre-authorized source code, HTTP header (CSP/HSTS), authentication, and API security configuration reviews.
+- **Authorized Penetration Testing** (https://atauragency.in/services/penetration-testing): Scoped, human-led OWASP Top 10 & API security testing strictly under written asset-owner authorization.
+- **Website Security Hardening** (https://atauragency.in/services/website-security-hardening): Hands-on Next.js/Node hardening implementing input validation, rate limiting, RBAC isolation, and strict browser security headers.
 
-## Industry Solutions (https://atauragency.in/industries)
-- Hotels & Hospitality: https://atauragency.in/industries/hospitality
-- Healthcare & Clinics: https://atauragency.in/industries/healthcare
-- Education & Institutes: https://atauragency.in/industries/education
-- E-commerce & Retail: https://atauragency.in/industries/ecommerce
-- Startups & SaaS: https://atauragency.in/industries/startups
+## Industry AI Automation Solutions (https://atauragency.in/industries)
+- **Real Estate AI Automation** (https://atauragency.in/industries/real-estate): Instant Meta/Google Ads lead replies, automated WhatsApp brochure delivery, budget/BHK qualification, and site-visit booking for builders and brokers.
+- **Clinic / Healthcare AI Automation** (https://atauragency.in/industries/healthcare): Zero missed appointments with doctor slot booking, Google Calendar sync, automated WhatsApp reminders, and structured patient intake (administrative scheduling only; no medical diagnosis).
+- **Education Management System (EMS) Automation** (https://atauragency.in/industries/education): Admission enquiry funnels, fee payment follow-ups, daily attendance syncing, and automated parent WhatsApp updates for schools and coaching institutes.
+- **Hotel Management System (HMS) Automation** (https://atauragency.in/industries/hospitality): Direct booking portals reducing OTA commission reliance, 24/7 room enquiry WhatsApp replies, digital check-in flows, and housekeeping staff dispatch.
+- **E-commerce & Retail** (https://atauragency.in/industries/ecommerce) | **Startups & SaaS** (https://atauragency.in/industries/startups)
 
 ## Verified Portfolio & Case Studies (https://atauragency.in/case-studies)
 - MyNextTrip (Client Project): https://atauragency.in/projects/my-next-trip

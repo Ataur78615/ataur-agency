@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import MarketplaceHome from "@/components/apps/MarketplaceHome";
 import JsonLd from "@/components/seo/JsonLd";
 import {
-  getPublicMarketplaceApps,
+  getMarketplaceFeed,
   getRazorpayPublicStatus,
 } from "@/lib/marketplaceService";
 import connectToDatabase from "@/lib/mongodb";
@@ -46,15 +46,31 @@ export default async function AppsMarketplacePage({
   const sp = searchParams ? await searchParams : {};
   const initialSearch = typeof sp?.q === "string" ? sp.q : "";
 
-  const apps = await getPublicMarketplaceApps(false);
+  let apps = [] as Awaited<ReturnType<typeof getMarketplaceFeed>>["apps"];
+  let dbConnected = true;
+  let dbNotice: string | undefined;
+
+  try {
+    const feed = await getMarketplaceFeed(false);
+    apps = feed.apps;
+    dbConnected = feed.dbConnected;
+    dbNotice = feed.dbNotice;
+  } catch (err) {
+    console.error("[AppsPage] Error loading marketplace feed:", err);
+  }
+
   const rz = getRazorpayPublicStatus();
   let bannerNotice = "";
-  try {
-    await connectToDatabase();
-    const settings: any = await MarketplaceSettings.findOne({ key: "global" }).lean();
-    bannerNotice = settings?.bannerNotice || "";
-  } catch {
-    // ignore
+  if (dbConnected) {
+    try {
+      await connectToDatabase();
+      const settings = await MarketplaceSettings.findOne({ key: "global" })
+        .select("bannerNotice")
+        .lean<{ bannerNotice?: string } | null>();
+      bannerNotice = settings?.bannerNotice || "";
+    } catch {
+      // ignore non-critical banner settings lookup error
+    }
   }
 
   const marketplaceSchema = {
@@ -114,6 +130,8 @@ export default async function AppsMarketplacePage({
           razorpayMode={rz.mode}
           bannerNotice={bannerNotice}
           initialSearch={initialSearch}
+          dbConnected={dbConnected}
+          dbNotice={dbNotice}
         />
       </main>
       <Footer />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import IndustryAutomationShowcase from "@/components/IndustryAutomationShowcase";
 import IndustrySolutions from "@/components/IndustrySolutions";
 import Contact from "@/components/Contact";
 import JsonLd from "@/components/seo/JsonLd";
@@ -52,6 +53,7 @@ export default function IndustriesPage() {
             Select an industry below to explore how we solve operational bottlenecks with custom websites, automation, and targeted marketing.
           </p>
         </header>
+        <IndustryAutomationShowcase />
         <IndustrySolutions />
         <Contact />
       </main>

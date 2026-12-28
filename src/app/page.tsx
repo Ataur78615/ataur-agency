@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import TrustBar from "@/components/TrustBar";
 import About from "@/components/About";
 import Services from "@/components/Services";
+import IndustryAutomationShowcase from "@/components/IndustryAutomationShowcase";
 import IndustrySolutions from "@/components/IndustrySolutions";
 import Projects from "@/components/Projects";
 import ProcessSection from "@/components/ProcessSection";
@@ -81,6 +82,9 @@ export default function Home() {
 
         {/* E. Main Services (3 Divisions) */}
         <Services />
+
+        {/* Industry AI Automation 3D Showcases */}
+        <IndustryAutomationShowcase />
 
         {/* F. Industry Solutions */}
         <IndustrySolutions />
